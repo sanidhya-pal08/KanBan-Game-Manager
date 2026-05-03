@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:      #1a1028;
+  --bg-card:      #16102a;
+  --bg-input:     #0e0a1f;
+  --cyan:         #00e5ff;
+  --cyan-dim:     rgba(0, 229, 255, 0.25);
+  --pink:         #ff2d78;
+  --pink-glow:    rgba(255, 45, 120, 0.55);
+  --pink-btn-bg:  #e91e63;
+  --blue-dot:     #1565c0;
+  --text-label:   #b0bcd4;
+  --text-input:   #c8d8f8;
+  --text-muted:   #4a5578;
+  --border-card:  rgba(0, 229, 255, 0.35);
+  --font-mono:    'Share Tech Mono', monospace;
+  --font-head:    'Orbitron', sans-serif;
+}
+
+/* ── Background ── */
+.nexus-bg {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 30% 20%, #2a1545 0%, var(--bg-deep) 55%),
+              radial-gradient(ellipse at 80% 80%, #0d1a3a 0%, transparent 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hexagonal grid */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 38px,
+      rgba(0, 229, 255, 0.04) 38px,
+      rgba(0, 229, 255, 0.04) 39px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 38px,
+      rgba(0, 229, 255, 0.04) 38px,
+      rgba(0, 229, 255, 0.04) 39px
+    );
+  pointer-events: none;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Wrapper ── */
+.nexus-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  z-index: 1;
+}
+
+/* ── Card ── */
+.nexus-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: 4px;
+  padding: 28px 28px 20px;
+  width: 340px;
+  box-shadow:
+    0 0 30px rgba(0, 229, 255, 0.12),
+    0 0 60px rgba(0, 229, 255, 0.06),
+    inset 0 0 20px rgba(0, 0, 0, 0.4);
+  /* Corner cuts */
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  animation: cardReveal 0.6s ease both;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Top-right ID */
+.card-id {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── Field Groups ── */
+.field-group {
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text-label);
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nexus-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 2px;
+  padding: 10px 38px 10px 12px;
+  color: var(--text-input);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.nexus-input::placeholder {
+  color: rgba(176, 188, 212, 0.35);
+  font-size: 11px;
+}
+
+.nexus-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.2), inset 0 0 8px rgba(0, 229, 255, 0.05);
+}
+
+.input-icon {
+  position: absolute;
+  right: 10px;
+  color: rgba(0, 229, 255, 0.5);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.icon-btn {
+  pointer-events: all;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 229, 255, 0.5);
+  transition: color 0.2s;
+}
+.icon-btn:hover { color: var(--cyan); }
+
+/* ── Register Button ── */
+.register-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--pink-btn-bg);
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  box-shadow:
+    0 0 18px var(--pink-glow),
+    0 0 40px rgba(255, 45, 120, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: box-shadow 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+
+.register-btn:hover {
+  box-shadow:
+    0 0 28px var(--pink-glow),
+    0 0 60px rgba(255, 45, 120, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.register-btn:active { transform: translateY(0); }
+
+.btn-icon {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Glitch effect */
+.register-btn.glitch {
+  animation: glitchBtn 0.2s steps(2) both;
+}
+
+@keyframes glitchBtn {
+  0%   { clip-path: inset(0 0 90% 0); transform: translate(-2px, 0); }
+  25%  { clip-path: inset(30% 0 40% 0); transform: translate(2px, 0); }
+  50%  { clip-path: inset(60% 0 10% 0); transform: translate(-1px, 0); }
+  100% { clip-path: none; transform: translate(0); }
+}
+
+/* ── Card Footer ── */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.dot-pink  { background: rgba(0, 200, 255, 0.2);}
+.dot-blue  { background: #1976d2; box-shadow: 0 0 6px rgba(25, 118, 210, 0.6); }
+.dot-dim   { background: #2a304a; }
+
+.footer-protocol {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── Below Card ── */
+.below-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: cardReveal 0.7s 0.2s ease both;
+}
+
+.enlist-text {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-label);
+}
+
+.login-link {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.login-link:hover {
+  color: #ff6699;
+  text-shadow: 0 0 8px var(--pink-glow);
+}
+
+.status-bar {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.status-item svg { flex-shrink: 0; }
+
+/* ── Scan line animation ── */
+.nexus-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 229, 255, 0.018) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  border-radius: 4px;
+}

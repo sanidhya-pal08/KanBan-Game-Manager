@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0d0a1a;
+  --bg-card: #151028;
+  --bg-card-hover: #1a1435;
+  --pink: #ff2d78;
+  --cyan: #00e5ff;
+  --purple-light: #c084fc;
+  --text-dim: #6b5f8a;
+  --text-muted: #9b8ab8;
+  --border-card: #2a1f45;
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background-color: var(--bg-dark);
+  color: #fff;
+}
+
+/* ─────────────────────────────────────────
+   Layout
+───────────────────────────────────────── */
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─────────────────────────────────────────
+   Main content
+───────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+/* ─────────────────────────────────────────
+   Page title
+───────────────────────────────────────── */
+.page-title-box {
+  align-self: center;
+  border: 2px solid var(--pink);
+  padding: 14px 60px;
+  margin-bottom: 36px;
+  box-shadow: 0 0 18px rgba(255, 45, 120, 0.25),
+              inset 0 0 18px rgba(255, 45, 120, 0.05);
+  flex-shrink: 0;
+}
+
+.page-title-box h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pink);
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px rgba(255, 45, 120, 0.6);
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   Kanban board
+───────────────────────────────────────── */
+.kanban-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.column-header {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e1640;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col-not-started .column-header { color: var(--cyan); }
+.col-started     .column-header { color: var(--pink); }
+.col-completed   .column-header { color: #e2e8f0; }
+
+/* ─────────────────────────────────────────
+   Cards
+───────────────────────────────────────── */
+.game-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  gap: 8px;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+
+.col-not-started .game-card::before { background: var(--cyan); }
+.col-started     .game-card::before { background: var(--pink); }
+.col-completed   .game-card::before { background: #7c3aed; }
+
+.game-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: #3d2f60;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #e2d8ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-subtitle {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+/* right side of started/completed cards */
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-stat {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   Card action buttons  (> and ✕)
+───────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  flex-shrink: 0;
+}
+
+/* Move › button */
+.card-btn--move {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.card-btn--move:hover {
+  background: var(--cyan);
+  color: var(--bg-dark);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+
+/* Delete ✕ button */
+.card-btn--delete {
+  border-color: #3d2060;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+.card-btn--delete:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  box-shadow: 0 0 10px rgba(255, 45, 120, 0.3);
+}
+
+/* ─────────────────────────────────────────
+   Column + button
+───────────────────────────────────────── */
+.add-btn {
+  background: none;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 16px;
+  line-height: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.add-btn:hover {
+  background: var(--cyan);
+  color: var(--bg-dark);
+}
+
+/* ─────────────────────────────────────────
+   Overlay & Popup
+───────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.popup {
+  background: #110e20;
+  border: 1px solid #2a1f45;
+  border-radius: 6px;
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.popup_header {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--pink);
+  text-shadow: 0 0 16px rgba(255, 45, 120, 0.5);
+  margin-bottom: 6px;
+  border-bottom: 1px solid #1e1640;
+  padding-bottom: 14px;
+}
+
+.gamename,
+.wtpScore {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: -4px;
+}
+
+.gameinput,
+.wtpscoreinput {
+  width: 100%;
+  background: #0d0a1a;
+  border: 1px solid #2a1f45;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #e2d8ff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gameinput::placeholder,
+.wtpscoreinput::placeholder { color: var(--text-dim); }
+
+.gameinput:focus,
+.wtpscoreinput:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.12);
+}
+
+.wtpscoreinput::-webkit-inner-spin-button,
+.wtpscoreinput::-webkit-outer-spin-button { -webkit-appearance: none; }
+.wtpscoreinput { -moz-appearance: textfield; }
+
+.popup-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.popupsubmit,
+.popupclose {
+  flex: 1;
+  padding: 10px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.popupsubmit {
+  background: var(--pink);
+  border: 1px solid var(--pink);
+  color: #fff;
+}
+
+.popupsubmit:hover {
+  background: transparent;
+  color: var(--pink);
+  box-shadow: 0 0 14px rgba(255, 45, 120, 0.3);
+}
+
+.popupclose {
+  background: transparent;
+  border: 1px solid #2a1f45;
+  color: var(--text-muted);
+}
+
+.popupclose:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+
+/* ── Tablet landscape (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .main-content { padding: 24px 20px; }
+  .page-title-box { padding: 12px 36px; }
+  .page-title-box h1 { font-size: 20px; letter-spacing: 4px; }
+  .kanban-board { gap: 16px; }
+  .card-title { font-size: 10px; }
+
+  .card-btn { width: 24px; height: 24px; font-size: 11px; }
+  .card-btn--move { font-size: 16px; }
+}
+
+/* ── Tablet portrait (≤ 768px) ── */
+@media (max-width: 768px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    overflow-y: visible;
+  }
+
+  .main-content { padding: 20px 16px; }
+  .page-title-box { padding: 10px 28px; margin-bottom: 20px; }
+  .page-title-box h1 { font-size: 16px; letter-spacing: 4px; }
+
+  .card-btn { width: 28px; height: 28px; }
+  .card-btn--move { font-size: 18px; }
+  .card-btn--delete { font-size: 11px; }
+}
+
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+  .page-title-box {
+    padding: 8px 16px;
+    width: 100%;
+    text-align: center;
+  }
+  .page-title-box h1 { font-size: 13px; letter-spacing: 3px; }
+  .card-title { font-size: 9px; letter-spacing: 1px; }
+  .card-subtitle, .card-stat { font-size: 9px; }
+  .column-header { font-size: 10px; letter-spacing: 1.5px; }
+  .game-card { padding: 10px 10px; }
+
+  .card-btn { width: 26px; height: 26px; }
+  .card-actions { gap: 4px; }
+
+  .popup { padding: 20px 18px; }
+  .popup_header { font-size: 12px; letter-spacing: 2px; }
+  .popup-actions { flex-direction: column; }
+}
+
+/* ── Very small (≤ 360px) ── */
+@media (max-width: 360px) {
+  .page-title-box h1 { font-size: 11px; letter-spacing: 2px; }
+  .main-content { padding: 14px 10px; }
+  .card-btn { width: 22px; height: 22px; font-size: 9px; }
+  .card-btn--move { font-size: 14px; }
+}
+.rating-popup {
+  max-width: 380px;
+}
+
+.rating-game-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+  border: 1px solid #2a1f45;
+  border-radius: 4px;
+  padding: 10px 14px;
+  background: #0d0a1a;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 480px) {
+  .rating-popup {
+    max-width: 100%;
+  }
+
+  .rating-game-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+}
+.edit-popup {
+  width: 90%;
+  max-width: 420px;
+}
+
+@media (max-width: 480px) {
+  .edit-popup {
+    width: 95%;
+    padding: 1.2rem;
+  }
+
+  .edit-popup .popup_header {
+    font-size: 0.85rem;
+  }
+
+  .edit-popup .wtpscoreinput {
+    font-size: 0.85rem;
+    padding: 0.5rem;
+  }
+
+  .edit-popup .popup-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .edit-popup .popupsubmit,
+  .edit-popup .popupclose {
+    width: 100%;
+  }
+}
